@@ -272,7 +272,8 @@ main.nf .filters{position:static}   /* 404は索引の入口だけなので追�
   .card-brand{font-size:10.5px} .card-name{font-size:15px} .card-meta{font-size:11.5px}
   .card-stock{font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .card-alt{grid-template-columns:1fr; gap:4px} .card-alt small{grid-column:1} .card-alt b{font-size:12.5px}
-  .card-alt .pr{flex-direction:row; align-items:baseline; gap:8px} .card-alt em{font-size:17px}
+  .card-alt .pr{flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:4px 8px} .card-alt em{font-size:17px}
+  .card-visual.has-img .sw{left:8px; top:8px; bottom:auto} .card-visual.has-img .sw i{width:18px; height:18px} .card-visual.has-img .sw i.more{line-height:18px}  /* 狭いカードでは右下の「画像はイメージ」と重なるので左上へ */
 }
 .grid-note{margin:14px 0 0}
 
@@ -704,6 +705,47 @@ table.cmp{table-layout:fixed; border-collapse:separate; border-spacing:0; width:
 .cand h3{margin:14px 0 8px; font-size:18px}
 .cand p{margin:.4em 0}
 .cand .official{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0 0}
+.cand .offshop .ad{font-size:10.5px; color:var(--ink-3); border:1px solid var(--line); border-radius:3px; padding:0 4px; margin-left:6px}
+.cand{scroll-margin-top:90px}
+
+/* どれを選ぶ？（状況別の目安・2026-12） */
+.pickguide{margin:16px 0 18px; background:var(--card); border:1px solid var(--gold); border-radius:var(--r); padding:18px 22px 14px}
+.pickguide .pg-h{margin:0 0 10px; font:600 15px/1.4 var(--serif); color:var(--gold-ink); letter-spacing:.04em}
+.pickguide ul{list-style:none; margin:0; padding:0}
+.pickguide li{display:grid; grid-template-columns:11em 1fr; gap:2px 16px; padding:11px 0; border-top:1px solid var(--line)}
+.pickguide .pg-who{margin:0; font-size:13px; color:var(--ink-2); grid-row:span 2}
+.pickguide .pg-pick{margin:0; font-weight:600; font-size:15px; line-height:1.5}
+.pickguide .pg-why{margin:0; font-size:13.5px; line-height:1.75; color:var(--ink-2)}
+.pickguide .pg-note{margin:10px 0 0; font-size:12px; color:var(--ink-3); line-height:1.7}
+@media(max-width:560px){ .pickguide{padding:16px 16px 12px} .pickguide li{grid-template-columns:1fr} .pickguide .pg-who{grid-row:auto; font-size:12px} }
+
+/* 色番ごとの代わり（2026-12） */
+.sm-h{margin:30px 0 10px; font-size:17px}
+.smwrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+table.shademap{border-collapse:separate; border-spacing:0; width:100%; min-width:520px; font-size:13.5px; line-height:1.65; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden}
+.shademap th,.shademap td{padding:10px 12px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+.shademap thead th{background:var(--bg-2); font-size:12px; font-weight:500; color:var(--ink-3)}
+.shademap tbody th{font-weight:600; white-space:nowrap}
+.shademap td.basis{font-size:12.5px; color:var(--ink-2)}
+.shademap tbody tr:last-child th,.shademap tbody tr:last-child td{border-bottom:none}
+/* 廃盤コスメ年表（2026-12） */
+.ytoc{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px}
+.ytoc a{font-size:13.5px; border:1px solid var(--line-2); border-radius:999px; padding:6px 14px; background:var(--card); text-decoration:none}
+.ynote{font-size:13.5px; color:var(--ink-2); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:14px 0 8px; line-height:1.8}
+.ynote p{margin:0}
+.ysec h2{scroll-margin-top:90px}
+.ysec h2 small,.ysec h3 small{font:500 13px var(--sans); color:var(--ink-3); margin-left:10px}
+.ysec h3{margin:24px 0 8px; font-size:16px}
+ul.ymlist{list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:12px}
+ul.ymlist li{padding:12px 16px; border-bottom:1px solid var(--line); display:grid; gap:4px}
+ul.ymlist li:last-child{border-bottom:none}
+ul.ymlist a{text-decoration:none; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline}
+.ym-b{font-size:12.5px; color:var(--ink-3)}
+.ym-n{font-weight:600; font-size:15px; text-decoration:underline; text-decoration-color:var(--line-2); text-underline-offset:3px}
+.ym-m{display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:12.5px; color:var(--ink-2)}
+.ym-m .ym-d{font-weight:700; color:var(--ink)}
+.ym-m .soon{font-size:11px; color:var(--accent); border:1px solid var(--accent); border-radius:3px; padding:0 5px}
+.ym-alt{font-size:12.5px; color:var(--ink-2)}
 ol.sources a::after{content:" ↗"; font-size:.85em; color:var(--ink-3)}
 
 /* 年表（縦レール） */
