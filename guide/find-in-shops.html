@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261211a">
+<link rel="stylesheet" href="../assets/style.css?v=20261223a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="canonical" href="https://haibancosme.com/guide/find-in-shops">
@@ -40,7 +40,7 @@
   <div class="wrap hd">
     <a class="brandmark" href="../index.html" aria-label="廃盤コスメ図鑑 トップへ">廃盤コスメ図鑑<small>HAIBAN COSME</small></a>
     <form class="gsearch" id="gsearch" role="search" action="../records.html" method="get" data-home="../records.html">
-      <input type="search" name="q" placeholder="商品名・ブランドで探す" aria-label="商品名・ブランドで探す" autocomplete="off">
+      <input type="search" name="q" placeholder="商品を探す" aria-label="商品名・ブランドで探す" autocomplete="off">
       <button type="submit">検索</button>
     </form>
     <nav class="gnav" aria-label="カテゴリ">
@@ -134,11 +134,11 @@
     <div class="tblcard" style="overflow-x:auto"><table class="minitbl notices">
       <thead><tr><th scope="col">取り違え</th><th scope="col">見分け方</th></tr></thead>
       <tbody>
-      <tr><th scope="row">サイズ違い</th><td>同じ商品名で30mLと50mLがあり、価格も別です。JANコードか、記載の内容量で確かめます</td></tr>
-      <tr><th scope="row">レフィルと本体</th><td>「レフィルと専用ケースのセット」「レフィルのみ」「ケースのみ」が別々に売られていることがあります。価格だけを見ると中身だけを買ってしまいます</td></tr>
-      <tr><th scope="row">新旧の同名商品</th><td>名前に「N」などが付いた現行シリーズと旧品が混ざります。容量・価格・発売年で見分けます</td></tr>
-      <tr><th scope="row">限定色と定番色</th><td>限定コレクションの色は、もともと期間を区切って売られていたものです。廃盤とは意味が違います</td></tr>
-      <tr><th scope="row">海外版</th><td>同名でも日本で売られていた仕様と同じとは限りません。国内流通品のJANとも別の番号です</td></tr>
+      <tr><th scope="row">サイズ違い</th><td data-l="見分け方">同じ商品名で30mLと50mLがあり、価格も別です。JANコードか、記載の内容量で確かめます</td></tr>
+      <tr><th scope="row">レフィルと本体</th><td data-l="見分け方">「レフィルと専用ケースのセット」「レフィルのみ」「ケースのみ」が別々に売られていることがあります。価格だけを見ると中身だけを買ってしまいます</td></tr>
+      <tr><th scope="row">新旧の同名商品</th><td data-l="見分け方">名前に「N」などが付いた現行シリーズと旧品が混ざります。容量・価格・発売年で見分けます</td></tr>
+      <tr><th scope="row">限定色と定番色</th><td data-l="見分け方">限定コレクションの色は、もともと期間を区切って売られていたものです。廃盤とは意味が違います</td></tr>
+      <tr><th scope="row">海外版</th><td data-l="見分け方">同名でも日本で売られていた仕様と同じとは限りません。国内流通品のJANとも別の番号です</td></tr>
       </tbody>
     </table></div>
 
@@ -257,8 +257,8 @@
       </a>
       <a class="rd-card" href="../guide/shiseido-discontinued-db.html">
         <span class="rd-no">03</span>
-        <span class="rd-t">資生堂「生産終了品のご案内」の読み方</span>
-        <span class="rd-d">掲載は生産終了から2年間、色番とJANコードで載り、代わりの商品は店頭窓口へ。SHISEIDO・マキアージュ・クレ・ド・ポー ボーテの廃盤を自分で調べるための、公式ページの読み方と在庫表示の見分け方です。</span>
+        <span class="rd-t">資生堂の廃盤一覧はどこ？公式「生産終了品のご案内」の探し方と読み方</span>
+        <span class="rd-d">SHISEIDO・マキアージュ・クレ・ド・ポー ボーテなどの廃盤は、公式の一覧でブランドかJANコードを指定して調べられます。SHISEIDOが複数の欄に分かれているなど迷いやすい点と、載る期間（生産終了から2年間）、在庫表示の見分け方をまとめました。</span>
       </a>
       <a class="rd-card" href="../guide/partial-color-discontinuation.html">
         <span class="rd-no">04</span>
@@ -322,7 +322,7 @@
       <div class="col-wide"><b>探す</b>
         <div class="links"><a href="../category/lip.html">リップ</a> <a href="../category/eye.html">アイ・眉</a> <a href="../category/base.html">ファンデ・ベース</a> <a href="../category/skincare.html">スキンケア</a> <a href="../timeline.html">廃盤コスメ年表</a> <a href="../records.html">すべての記録 →</a></div>
         <div class="links" style="margin-top:6px"><a href="../brand/shiseido.html">SHISEIDO</a> <a href="../brand/suqqu.html">SUQQU</a> <a href="../brand/opera.html">オペラ</a> <a href="../brand/rimmel.html">リンメル</a> <a href="../brand/cezanne.html">セザンヌ</a> <a href="../brand/cledepeau.html">クレ・ド・ポー ボーテ</a> <a href="../brand/celvoke.html">セルヴォーク</a> <a href="../brand/nars.html">NARS</a> <a href="../index.html#brands">すべて →</a></div>
-        <div class="links" style="margin-top:6px"><a href="../guide/discontinuation-words.html">「生産終了」「販売終了」「終売」「廃番」は何が違うのか</a> <a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a> <a href="../guide/shiseido-discontinued-db.html">資生堂「生産終了品のご案内」の読み方</a> <a href="../guide/partial-color-discontinuation.html">色番終売の調べ方</a> <a href="../reading.html">読みものをすべて見る（13本）→</a></div>
+        <div class="links" style="margin-top:6px"><a href="../guide/discontinuation-words.html">「生産終了」「販売終了」「終売」「廃番」は何が違うのか</a> <a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a> <a href="../guide/shiseido-discontinued-db.html">資生堂の廃盤一覧はどこ？</a> <a href="../guide/partial-color-discontinuation.html">色番終売の調べ方</a> <a href="../reading.html">読みものをすべて見る（13本）→</a></div>
       </div>
       <div class="col"><b>このサイト</b>
         <a href="../about.html">運営者情報・編集方針</a>
@@ -333,7 +333,7 @@
         <a href="../disclaimer.html">免責事項・広告表記</a>
       </div>
     </div>
-    <div class="foot-copy"><span>© 2026 廃盤コスメ図鑑</span><span>サイト更新 2026.12.12</span></div>
+    <div class="foot-copy"><span>© 2026 廃盤コスメ図鑑</span><span>サイト更新 2026.12.23</span></div>
   </div>
 </footer>
 <script>

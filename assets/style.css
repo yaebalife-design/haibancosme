@@ -207,7 +207,7 @@ main.nf .filters{position:static}   /* 404は索引の入口だけなので追�
 }
 .list-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:40px 0 20px}
 .list-head h2{margin:0}
-#reclist{min-height:60vh}
+#reclist:has(.card:not([hidden])){min-height:60vh; align-content:start}   /* 0件のときは高さを残さない（案内が画面の外に出ていた） */
 @media(min-width:941px){ .list-head h2[id]{scroll-margin-top:118px} }   /* 2段の絞り込み行（最大96px）の下に着地 */
 @media(min-width:1101px){ .list-head h2[id]{scroll-margin-top:186px} }  /* sticky ヘッダー69px＋絞り込み行96px＋余白 */
 @media(max-width:940px){ .list-head h2{scroll-margin-top:16px} }
@@ -264,18 +264,30 @@ main.nf .filters{position:static}   /* 404は索引の入口だけなので追�
 .card-alt .old{font:400 11.5px/1 var(--num); color:var(--ink-3); white-space:nowrap}
 .card-alt .tbd{font-size:13px; color:var(--ink-3)}
 @media(max-width:940px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px} }
+/* スマホの一覧は「小さい写真＋要点」の横長1行。2列カードは1件の背が高く、18件で9画面かかっていた（2026-12-23） */
 @media(max-width:700px){
-  .grid{gap:12px}
-  .card-visual{height:96px} .card-visual .sw i{width:26px; height:26px} .card-visual .sw i.more{font-size:10px; line-height:26px}
-  .card-visual .mono{font-size:62px; bottom:-12px} .card-visual .cat{left:12px; top:10px; font-size:10.5px}
-  .card-body{padding:12px 12px 14px; gap:6px}
-  .card-brand{font-size:10.5px} .card-name{font-size:15px} .card-meta{font-size:11.5px}
-  .card-stock{font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .card-alt{grid-template-columns:1fr; gap:4px} .card-alt small{grid-column:1} .card-alt b{font-size:12.5px}
-  .card-alt .pr{flex-direction:row; flex-wrap:wrap; align-items:baseline; gap:4px 8px} .card-alt em{font-size:17px}
-  .card-visual.has-img .sw{left:8px; top:8px; bottom:auto} .card-visual.has-img .sw i{width:18px; height:18px} .card-visual.has-img .sw i.more{line-height:18px}  /* 狭いカードでは右下の「画像はイメージ」と重なるので左上へ */
+  .grid{grid-template-columns:minmax(0,1fr); gap:10px}
+  .card{flex-direction:row; border-radius:14px}
+  .card:hover{transform:none}
+  .card-visual,.card-visual.has-img{flex:0 0 104px; width:104px; height:auto; min-height:104px; aspect-ratio:auto}
+  .card-visual.has-img img{object-position:50% 50%}
+  .card-visual .sw{left:8px; top:8px; bottom:auto; gap:4px; flex-wrap:wrap; right:8px} .card-visual .sw i,.card-visual.has-img .sw i{width:16px; height:16px}
+  .card-visual.has-img .sw{display:none}
+  .card-visual .sw i.more{font-size:9px; line-height:16px}
+  .card-visual .mono{font-size:52px; bottom:-10px} .card-visual .cat{left:10px; top:10px; font-size:10px}
+  .card-body{padding:11px 14px 12px; gap:5px; min-width:0}
+  .card-brand{font-size:10.5px} .card-name{font-size:15px; line-height:1.4} .card-name br{display:none}
+  .page-brand .card-brand{display:none}
+  .card-meta{font-size:12px; gap:6px}
+  .card-stock{font-size:12px; line-height:1.45}
+  .card-alt{grid-template-columns:minmax(0,1fr) auto; gap:1px 10px; padding-top:7px; margin-top:2px}
+  .card-alt small{font-size:10.5px; letter-spacing:.02em} .card-alt b{font-size:12.5px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .card-alt em{font-size:15px} .card-alt .old{font-size:11px}
 }
 .grid-note{margin:14px 0 0}
+.showmore{text-align:center; margin:18px 0 0} .showmore .btn{min-height:48px; min-width:220px}
+.showmore[hidden]{display:none}
+.nohit-help{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 20px; margin:14px 0 0; font-size:14.5px} .nohit-help p{margin:0 0 8px} .nohit-help ul{margin:0; padding-left:1.2em; line-height:2}
 
 /* ── 最近終了（日付の大きなタイル） ── */
 .recent{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
@@ -434,8 +446,7 @@ main.nf .filters{position:static}   /* 404は索引の入口だけなので追�
 .rd-records{margin-top:60px}
 .rd-records h2{font-size:20px; margin:0 0 18px}
 .rd-records .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
-@media(max-width:700px){ .rd-records .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media(max-width:420px){ .rd-records .grid{grid-template-columns:1fr} }
+@media(max-width:700px){ .rd-records .grid{grid-template-columns:minmax(0,1fr); gap:10px} }
 
 /* 前後の読みもの */
 .rd-pn{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:52px 0 0}
@@ -519,7 +530,8 @@ main.doc > .crumb, main.doc > .measure{max-width:var(--measure); margin-left:aut
 .prodimg figcaption{position:absolute; right:8px; bottom:8px; font-size:10px; line-height:1; letter-spacing:.04em; color:var(--ink-3);
   background:rgba(247,243,236,.82); padding:4px 6px; border-radius:4px}
 @media(max-width:700px){
-  .art-head.has-img{grid-template-columns:1fr; gap:14px}
+  .art-head.has-img{grid-template-columns:minmax(0,1fr); gap:14px}
+  .art-head h1{overflow-wrap:anywhere}
   .art-head.has-img .art-head-text{grid-row:2}
   .prodimg{grid-column:1; aspect-ratio:16/10; border-radius:14px}
   .prodimg img{object-position:50% 55%}
@@ -544,12 +556,13 @@ main.doc > .crumb, main.doc > .measure{max-width:var(--measure); margin-left:aut
 .facts dd{margin:0; font-size:14px; line-height:1.55; color:var(--on-dark)}
 .facts em{font:600 var(--price-l)/1.05 var(--num); font-style:normal; color:#fff; letter-spacing:-.01em}
 .facts .hl em{font-size:32px}
+.facts .nw{white-space:nowrap}
 .facts small{font-size:12px; color:var(--on-dark-2); margin-left:3px}
 .facts .diff{display:block; font:500 12px/1.5 var(--num); color:var(--gold-2); margin-top:4px}
 .facts .diff.note{font:400 11.5px/1.5 var(--sans); color:var(--on-dark-2); word-break:auto-phrase}
 .facts .alt-sub{display:block; font-size:12px; color:var(--on-dark-2); margin-top:4px}
 .facts .alt-name{display:block; font-family:var(--serif); font-weight:600; font-size:17px; line-height:1.45; margin-bottom:8px; color:#fff; word-break:auto-phrase; text-wrap:pretty}
-.facts .alt-go{margin-top:12px}
+.facts .alt-go{display:block; margin-top:12px}
 .facts .alt-go .btn{min-height:38px}
 .answer ul{margin:18px 0 0; padding-left:0; list-style:none}
 .answer li{font-size:14.5px; line-height:1.9; margin:6px 0; padding-left:18px; position:relative; color:var(--on-dark)}
@@ -604,6 +617,14 @@ dl.rows dd{margin:0; font-size:15px; line-height:1.75}
 .brandhow{max-width:820px; margin:28px 0 8px}
 .brandhow h2{font-size:22px; margin:0 0 10px}
 .brandhow > p{color:var(--ink-2); margin:0 0 14px}
+.groupnav{margin:22px 0 4px; max-width:820px}
+.groupnav > p:first-child{margin:0 0 8px; font-size:12.5px; color:var(--ink-3)}
+.groupnav > div{display:flex; flex-wrap:wrap; gap:8px}
+.groupnav > div > *{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 16px; border:1px solid var(--line-2); border-radius:999px; background:var(--card); color:var(--ink); font-size:14px; font-weight:500; text-decoration:none}
+.groupnav > div > a:hover{border-color:var(--ink)}
+.groupnav > div > b{background:var(--ink); border-color:var(--ink); color:#fff}
+.groupnav i{font:500 12px/1 var(--num); opacity:.7}
+.groupnav .gn-off{margin:12px 0 0; font-size:13.5px; line-height:1.8; color:var(--ink-2)}
 .brandhow .howlinks{margin:16px 0 0; padding-left:1.2em; line-height:1.9}
 @media(max-width:560px){ .brandhow{margin-top:22px} .brandhow h2{font-size:19px} }
 .buynote{font-size:13px; color:var(--ink-3); margin:14px 0 8px}
@@ -637,8 +658,7 @@ dl.rows dd{margin:0; font-size:15px; line-height:1.75}
 .minitbl.notices{min-width:640px; font-size:13px}   /* 720pxだと本文幅718pxに、680pxでも1080〜1100pxで最大26pxはみ出した */
 .minitbl.notices th{width:auto; white-space:nowrap}
 .minitbl.notices thead th{color:var(--ink); font-weight:600; font-family:var(--serif); background:var(--bg-2)}
-.minitbl.notices tbody th a{font-weight:600; text-decoration:none; color:var(--ink)}
-.minitbl.notices tbody th a:hover{color:var(--accent)}
+.minitbl.notices tbody th a{font-weight:600; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 @media(max-width:560px){ .minitbl th{white-space:normal; width:6.5em; padding:10px 8px 10px 0} .minitbl td{padding:10px 0 10px 8px} }
 
 /* 比較表（PC） */
@@ -661,7 +681,7 @@ table.cmp{table-layout:fixed; border-collapse:separate; border-spacing:0; width:
 .cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:none}
 .cmp .ok{color:var(--ok); font-weight:700} .cmp .ng{color:var(--ink-3)}
 .cmp .price{font:600 var(--price-m)/1.2 var(--num); color:var(--ink); letter-spacing:-.01em}
-.cmp .price small,.cmpcard .stats small{font:400 11.5px var(--sans); color:var(--ink-3); margin-left:2px}
+.cmp .price small,.stats small{font:400 11.5px var(--sans); color:var(--ink-3); margin-left:2px}
 .cmp .diff{display:block; font:500 12px/1.4 var(--num); color:var(--accent); margin-top:3px}
 .cmp td.old .diff{color:var(--ink-3)}
 .cmp .swrow{display:flex; gap:6px; flex-wrap:wrap}
@@ -671,31 +691,37 @@ table.cmp{table-layout:fixed; border-collapse:separate; border-spacing:0; width:
 /* 3店舗ぶんが縦に並ぶ。幅をそろえて左端を合わせ、余白を詰めて1行に収める */
 .cmp td.shop .shoplinks{display:flex; flex-direction:column; align-items:stretch; gap:6px; font-size:12.5px}
 .cmp td.shop .shoplink{padding:6px 10px; text-align:left}
+.cmp tr:has(> :nth-child(6)) .btn{padding:4px 8px; font-size:11px; gap:3px; white-space:nowrap; word-break:keep-all}
+/* 候補4つの表は1列が約100px。丸い印を外して1行に収める */
+.cmp tr:has(> :nth-child(6)) td.shop{padding-left:6px; padding-right:6px}
+.cmp tr:has(> :nth-child(6)) td.shop .shoplink{padding:6px 2px; font-size:11.5px; text-align:center}
+.cmp tr:has(> :nth-child(6)) td.shop .shoplink::before{display:none}
 .criteria{font-size:13.5px; color:var(--ink-2); background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:14px 0 0}
 
 /* 比較（SPカード） */
-.cmpcards{display:none}
-@media(max-width:799px){ .tblwrap{display:none} .cmpcards{display:grid; gap:14px; margin:18px 0 8px} }
-.cmpcard{border:1px solid var(--line); border-radius:14px; padding:18px 18px 16px; background:var(--card)}
-.cmpcard.old{background:var(--bg-2); border-color:var(--line-2)}
-.cmpcard header{display:flex; gap:10px; align-items:flex-start; flex-wrap:wrap; margin-bottom:12px}
-.cmpcard .tag{font:500 11px/1 var(--sans); letter-spacing:.04em; color:var(--accent)}
-.cmpcard.old .tag{color:var(--ink-3)}
-.cmpcard.pick{border-color:var(--gold); box-shadow:inset 0 3px 0 var(--gold)}
-.cmpcard.pick .tag{color:var(--gold-ink)}
-.cmpcard h3{margin:0; font-size:16.5px; line-height:1.4; flex-basis:100%}
-.cmpcard h3 span{display:block; font-family:var(--latin); font-style:italic; font-weight:500; font-size:14px; letter-spacing:.03em; color:var(--ink-3); margin-top:3px}
-.cmpcard .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0 0 12px; padding:12px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-.cmpcard .stats div{min-width:0}
-.cmpcard .stats em{font:600 var(--price-m)/1.1 var(--num); font-style:normal; color:var(--ink)}
-.cmpcard .stats i{display:block; font-style:normal; font-size:11px; color:var(--ink-3); margin-bottom:3px; letter-spacing:.06em}
-.cmpcard dl{margin:0; display:grid; grid-template-columns:8.5em 1fr; gap:8px 10px; font-size:13.5px; line-height:1.6}
-.cmpcard dl > div{display:contents}
-.cmpcard dt{color:var(--ink-3); font-size:12px; padding-top:2px}
-.cmpcard dd{margin:0}
-.cmpcard .ok{color:var(--ok); font-weight:700} .cmpcard .ng{color:var(--ink-3)}
-.cmpcard .cardshop{margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line); display:flex; gap:8px; flex-wrap:wrap; align-items:center}
-@media(max-width:360px){ .cmpcard dl{grid-template-columns:1fr; gap:2px} }
+/* 2026-12-23: スマホは候補カード1枚に数値・説明・リンクをまとめる（以前は比較カードと説明カードに同じ商品が2回出ていた） */
+@media(min-width:800px){ .sponly{display:none!important} }
+@media(max-width:799px){ .tblwrap{display:none} }
+.basecard{border:1px solid var(--line-2); border-radius:14px; padding:14px 16px 12px; background:var(--bg-2); margin:18px 0 0}
+.basecard .tag{font:500 11px/1 var(--sans); letter-spacing:.04em; color:var(--ink-3); margin:0 0 6px}
+.basecard .bn{font-family:var(--serif); font-weight:600; font-size:15.5px; line-height:1.45; margin:0}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; padding:11px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.stats div{min-width:0}
+.stats .df{display:block; margin:3px 0 0; white-space:nowrap}
+.stats em{font:600 var(--price-m)/1.1 var(--num); font-style:normal; color:var(--ink)}
+.stats i{display:block; font-style:normal; font-size:11.5px; color:var(--ink-3); margin-bottom:3px; letter-spacing:.04em}
+.basecard .stats{margin:10px 0 4px; border-bottom:0; padding-bottom:0}
+.spec-more{margin:12px 0 0; border-top:1px solid var(--line)}
+.spec-more summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:44px; font-size:13px; font-weight:500; color:var(--ink-2)}
+.spec-more summary::-webkit-details-marker{display:none}
+.spec-more summary::after{content:"＋"; color:var(--gold-ink); font-size:15px}
+.spec-more[open] summary::after{content:"−"}
+.spec-more dl{margin:0 0 8px; display:grid; grid-template-columns:7.5em 1fr; gap:8px 10px; font-size:13.5px; line-height:1.6}
+.spec-more dl > div{display:contents}
+.spec-more dt{color:var(--ink-3); font-size:12px; padding-top:2px}
+.spec-more dd{margin:0}
+.spec-more .ok{color:var(--ok); font-weight:700} .spec-more .ng{color:var(--ink-3)}
+.cand .cardshop{margin:10px 0 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center}
 
 /* 候補の解説（番号つきカード） */
 .cand{margin:22px 0 0; background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:22px 24px 20px; position:relative}
@@ -704,6 +730,7 @@ table.cmp{table-layout:fixed; border-collapse:separate; border-spacing:0; width:
 .cand.pick .cno{background:var(--gold-ink); color:#fff}
 .cand h3{margin:14px 0 8px; font-size:18px}
 .cand p{margin:.4em 0}
+.cand .cno{margin:0}
 .cand .official{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:14px 0 0}
 .cand .offshop .ad{font-size:10.5px; color:var(--ink-3); border:1px solid var(--line); border-radius:3px; padding:0 4px; margin-left:6px}
 .cand{scroll-margin-top:90px}
@@ -728,6 +755,29 @@ table.shademap{border-collapse:separate; border-spacing:0; width:100%; min-width
 .shademap tbody th{font-weight:600; white-space:nowrap}
 .shademap td.basis{font-size:12.5px; color:var(--ink-2)}
 .shademap tbody tr:last-child th,.shademap tbody tr:last-child td{border-bottom:none}
+@media(max-width:620px){
+  .tblcard:has(> .notices){overflow:visible!important; background:none; border:0; padding:0}
+  .minitbl.notices{display:block; min-width:0; width:100%}
+  .notices thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .notices tbody{display:grid; gap:10px}
+  .notices tbody tr{display:block; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
+  .notices tbody th,.notices tbody td{display:block; width:auto!important; padding:0!important; border:0!important}
+  .minitbl.notices tbody th{font-size:15px; font-weight:600; color:var(--ink); white-space:normal; overflow-wrap:anywhere}
+  .notices tbody td{margin-top:8px; font-size:14px; line-height:1.7}
+  .notices tbody td::before{content:attr(data-l); display:block; font-size:11.5px; color:var(--ink-3)}
+}
+/* スマホ: 横スライドをやめ、1組ずつ「終わった色 → 代わりの色」と根拠を縦に積む（社長指摘 2026-09-03「横スライドがきもい」） */
+@media(max-width:620px){
+  .smwrap{overflow:visible}
+  table.shademap{min-width:0; display:block; border:0; background:none; border-radius:0; overflow:visible}
+  .shademap thead{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+  .shademap tbody{display:grid; gap:8px}
+  .shademap tbody tr{display:grid; grid-template-columns:1fr; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px}
+  .shademap tbody th,.shademap tbody td,.shademap tbody tr:last-child th,.shademap tbody tr:last-child td{display:block; padding:0; border:0; white-space:normal}
+  .shademap tbody th{font-size:13px; font-weight:500; color:var(--ink-3)}
+  .shademap tbody td.new{font-weight:600; font-size:15px; margin:2px 0 6px}
+  .shademap tbody td.new::before{content:"→ "; color:var(--accent)}
+}
 /* 廃盤コスメ年表（2026-12） */
 .ytoc{display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px}
 .ytoc a{font-size:13.5px; border:1px solid var(--line-2); border-radius:999px; padding:6px 14px; background:var(--card); text-decoration:none}
@@ -773,6 +823,12 @@ details.faq summary::after{content:"+"; position:absolute; right:0; top:13px; fo
 details.faq[open] summary::after{content:"−"}
 details.faq p{margin:0 0 18px; font-size:14.5px; line-height:1.9; color:var(--ink-2)}
 ol.sources{font-size:13.5px; color:var(--ink-2); line-height:1.7; padding-left:22px; margin:0 0 14px}
+.srcbox{background:var(--card); border:1px solid var(--line); border-radius:12px; margin:0 0 14px; padding:0 18px}
+.srcbox summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; min-height:48px; font-size:14px; font-weight:500}
+.srcbox summary::-webkit-details-marker{display:none}
+.srcbox summary::after{content:"＋"; color:var(--gold-ink); font-size:16px}
+.srcbox[open] summary::after{content:"−"}
+.srcbox ol.sources{margin-top:0}
 ol.sources li{margin:8px 0}
 ol.sources .dom{font:500 11px/1 var(--num); color:var(--ink-3); border:1px solid var(--line-2); border-radius:3px; padding:2px 5px; margin-right:6px; vertical-align:1px; background:var(--card)}
 ol.sources .srcnote{display:block; font-size:12.5px; color:var(--ink-3)}

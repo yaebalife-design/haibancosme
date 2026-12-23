@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600&family=Cormorant+Garamond:ital,wght@1,500&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@500;600&display=swap">
-<link rel="stylesheet" href="../assets/style.css?v=20261211a">
+<link rel="stylesheet" href="../assets/style.css?v=20261223a">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -38,7 +38,7 @@
   <div class="wrap hd">
     <a class="brandmark" href="../index.html" aria-label="廃盤コスメ図鑑 トップへ">廃盤コスメ図鑑<small>HAIBAN COSME</small></a>
     <form class="gsearch" id="gsearch" role="search" action="../records.html" method="get" data-home="../records.html">
-      <input type="search" name="q" placeholder="商品名・ブランドで探す" aria-label="商品名・ブランドで探す" autocomplete="off">
+      <input type="search" name="q" placeholder="商品を探す" aria-label="商品名・ブランドで探す" autocomplete="off">
       <button type="submit">検索</button>
     </form>
     <nav class="gnav" aria-label="カテゴリ">
@@ -52,7 +52,7 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" class="page-brand">
   <p class="crumb"><a href="../index.html">トップ</a> › <b>イプサの廃盤・販売終了コスメ</b></p>
   <div class="pagehead">
     <p class="eyebrow latin">IPSA</p>
@@ -63,18 +63,6 @@
       <button type="button" id="q-go">探す</button>
     </form>
   </div>
-
-  <section class="brandhow" aria-labelledby="brandhow-h">
-    <h2 id="brandhow-h">イプサの廃盤の調べ方</h2>
-    <p>このページは、当サイトが記録したイプサの1件の一覧です（すべての廃盤品ではありません）。
-    下は、イプサが廃盤をどう知らせるかと、当サイトの確かめ方です（確認 2026-12-12）。<a href="#records">記録の一覧へ ↓</a></p>
-    <dl class="rows">
-      <div><dt>公式の知らせ方</dt><dd>「販売終了品のお知らせ」に商品ごとの販売終了日を掲載</dd></div>
-      <div><dt>公式が代わりを示すか</dt><dd>後継品がある商品には、お知らせに記載されることがある</dd></div>
-      <div><dt>当サイトの確かめ方</dt><dd>お知らせに後継品の記載がないことを確かめて記録</dd></div>
-    </dl>
-    <ul class="howlinks"><li><a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a></li><li><a href="../guide/partial-color-discontinuation.html">自分の色だけ終わったときの調べ方</a></li></ul>
-  </section>
   <div class="filters" id="filters">
     <div class="grp" role="group" aria-label="公式サイトの在庫で絞り込む"><span class="lbl">公式サイト</span><button type="button" class="fchip on" data-st="" aria-pressed="true">すべて<i>1</i></button><button type="button" class="fchip" data-st="gone" aria-pressed="false" title="公式サイトから商品ページや掲載が消えている（流通在庫のみ）" aria-describedby="buy-desc-gone">公式ページなし<i>1</i></button></div>
     <div class="visually-hidden"><span id="buy-desc-gone">公式ページなし＝公式サイトから商品ページや掲載が消えている（流通在庫のみ）</span></div>
@@ -99,8 +87,22 @@
       </span>
     </a>
   </div>
-  <p class="nohit" id="no-hit" hidden>該当する記録がありません。ブランド名・商品名の一部で再度お試しください。</p>
+  <p class="showmore" id="show-more" hidden><button type="button" class="btn btn-ghost"></button></p>
+  <p class="nohit" id="no-hit" hidden></p>
+  <div class="nohit-help" id="no-hit-help" hidden><p>当サイトにまだ記録がない商品は、メーカー公式で調べられることがあります。</p><ul><li><a href="../guide/brand-discontinuation-notices.html">ブランドごとの廃盤の知らせ方を見る</a></li><li><a href="../guide/shiseido-discontinued-db.html">資生堂グループの商品を公式の一覧で探す</a></li><li><a href="../guide/find-in-shops.html">通販で廃盤品を探すときの検索のしかた</a></li></ul></div>
 
+
+  <section class="brandhow" aria-labelledby="brandhow-h">
+    <h2 id="brandhow-h">イプサの廃盤の調べ方</h2>
+    <p>上の一覧は、当サイトが記録したイプサの1件です（すべての廃盤品ではありません）。
+    下は、イプサが廃盤をどう知らせるかと、当サイトの確かめ方です（確認 2026-12-12）。</p>
+    <dl class="rows">
+      <div><dt>公式の知らせ方</dt><dd>「販売終了品のお知らせ」に商品ごとの販売終了日を掲載</dd></div>
+      <div><dt>公式が代わりを示すか</dt><dd>後継品がある商品には、お知らせに記載されることがある</dd></div>
+      <div><dt>当サイトの確かめ方</dt><dd>お知らせに後継品の記載がないことを確かめて記録</dd></div>
+    </dl>
+    <ul class="howlinks"><li><a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a></li><li><a href="../guide/partial-color-discontinuation.html">自分の色だけ終わったときの調べ方</a></li></ul>
+  </section>
 <script>
 (function(){
   function norm(s){
@@ -116,13 +118,19 @@
   var box = document.getElementById('q'), none = document.getElementById('no-hit'), count = document.getElementById('hit-count');
   var status = document.getElementById('hit-status');
   var st = '', sortKey = 'end';
+  // スマホでは最初の16件だけ出し、残りはボタンで開く（48件を一度に並べると15画面を超える）。検索・絞り込み中は全部出す
+  var LIMIT = 16, more = document.getElementById('show-more'), help = document.getElementById('no-hit-help');
+  var opened = !(window.matchMedia && matchMedia('(max-width:700px)').matches) || rows.length <= LIMIT + 4;
   function stLabel(){ var b = document.querySelector('.filters [data-st].on'); return (b && st) ? b.textContent.replace(/\d+$/,'').trim() : ''; }
   function apply(){
     var q = box ? norm(box.value) : '', hit = 0;
     rows.forEach(function(r){
       var ok = (!q || r._hay.indexOf(q) !== -1) && (!st || r.getAttribute('data-buy') === st);
-      r.hidden = !ok; if(ok) hit++;
+      if(ok) hit++;
+      r.hidden = !ok || (!opened && !q && !st && hit > LIMIT);
     });
+    if(more){ more.hidden = opened || !!q || !!st; more.firstChild.textContent = '残り' + (rows.length - LIMIT) + '件を表示'; }
+    if(help) help.hidden = !(hit === 0 && !st);
     if(none){
       none.hidden = hit !== 0;
       if(hit === 0){
@@ -143,7 +151,11 @@
       return b.getAttribute('data-upd') < a.getAttribute('data-upd') ? -1 : (b.getAttribute('data-upd') > a.getAttribute('data-upd') ? 1 : 0);
     });
     s.forEach(function(r){ list.appendChild(r); });
+    rows = s; apply();
   }
+  if(more) more.firstChild.addEventListener('click', function(){
+    opened = true; var first = rows[LIMIT]; apply(); if(first) first.focus({preventScroll:true});
+  });
   document.querySelectorAll('.filters [data-st]').forEach(function(b){
     b.addEventListener('click', function(){
       document.querySelectorAll('.filters [data-st]').forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); });
@@ -157,14 +169,17 @@
     });
   });
   if(box){
+    // 「探す」・Enter のあとは結果の先頭まで送る（スマホでは結果が画面の外にあり、押しても何も起きないように見えた）
+    var run = function(){ apply(); var h = document.getElementById('records'); if(h && box.value){ box.blur(); h.scrollIntoView({block:'start'}); } };
     box.addEventListener('input', apply);
-    box.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); apply(); } });
-    var go = document.getElementById('q-go'); if(go) go.addEventListener('click', apply);
+    box.addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); run(); } });
+    var go = document.getElementById('q-go'); if(go) go.addEventListener('click', run);
     var m = location.search.match(/[?&]q=([^&]*)/);
     if(m && m[1]){ try{ box.value = decodeURIComponent(m[1].replace(/\+/g,' ')); }catch(e){ box.value = m[1]; } apply();
       var g = document.querySelector('#gsearch input'); if(g) g.value = box.value;
       var el = document.getElementById('records'); if(el) el.scrollIntoView({block:'start'}); }
   }
+  apply();
 })();
 </script>
 </main>
@@ -176,7 +191,7 @@
       <div class="col-wide"><b>探す</b>
         <div class="links"><a href="../category/lip.html">リップ</a> <a href="../category/eye.html">アイ・眉</a> <a href="../category/base.html">ファンデ・ベース</a> <a href="../category/skincare.html">スキンケア</a> <a href="../timeline.html">廃盤コスメ年表</a> <a href="../records.html">すべての記録 →</a></div>
         <div class="links" style="margin-top:6px"><a href="../brand/shiseido.html">SHISEIDO</a> <a href="../brand/suqqu.html">SUQQU</a> <a href="../brand/opera.html">オペラ</a> <a href="../brand/rimmel.html">リンメル</a> <a href="../brand/cezanne.html">セザンヌ</a> <a href="../brand/cledepeau.html">クレ・ド・ポー ボーテ</a> <a href="../brand/celvoke.html">セルヴォーク</a> <a href="../brand/nars.html">NARS</a> <a href="../index.html#brands">すべて →</a></div>
-        <div class="links" style="margin-top:6px"><a href="../guide/discontinuation-words.html">「生産終了」「販売終了」「終売」「廃番」は何が違うのか</a> <a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a> <a href="../guide/shiseido-discontinued-db.html">資生堂「生産終了品のご案内」の読み方</a> <a href="../guide/partial-color-discontinuation.html">色番終売の調べ方</a> <a href="../reading.html">読みものをすべて見る（13本）→</a></div>
+        <div class="links" style="margin-top:6px"><a href="../guide/discontinuation-words.html">「生産終了」「販売終了」「終売」「廃番」は何が違うのか</a> <a href="../guide/brand-discontinuation-notices.html">ブランド別・廃盤はどう知らされるか</a> <a href="../guide/shiseido-discontinued-db.html">資生堂の廃盤一覧はどこ？</a> <a href="../guide/partial-color-discontinuation.html">色番終売の調べ方</a> <a href="../reading.html">読みものをすべて見る（13本）→</a></div>
       </div>
       <div class="col"><b>このサイト</b>
         <a href="../about.html">運営者情報・編集方針</a>
@@ -187,7 +202,7 @@
         <a href="../disclaimer.html">免責事項・広告表記</a>
       </div>
     </div>
-    <div class="foot-copy"><span>© 2026 廃盤コスメ図鑑</span><span>サイト更新 2026.12.12</span></div>
+    <div class="foot-copy"><span>© 2026 廃盤コスメ図鑑</span><span>サイト更新 2026.12.23</span></div>
   </div>
 </footer>
 <script>
