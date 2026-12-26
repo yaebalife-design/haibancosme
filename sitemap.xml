@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://haibancosme.com/</loc><priority>1.0</priority><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://haibancosme.com/</loc><priority>1.0</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://haibancosme.com/reading</loc><priority>0.9</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://haibancosme.com/records</loc><priority>0.9</priority><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://haibancosme.com/records</loc><priority>0.9</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://haibancosme.com/guide/ask-the-maker</loc><priority>0.85</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/guide/brand-discontinuation-notices</loc><priority>0.85</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/guide/brand-withdrawal</loc><priority>0.85</priority><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://haibancosme.com/guide/buy-from-official</loc><priority>0.85</priority><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://haibancosme.com/guide/canmake-discontinued-list</loc><priority>0.85</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/guide/check-when-it-disappeared</loc><priority>0.85</priority><lastmod>2026-09-06</lastmod></url>
   <url><loc>https://haibancosme.com/guide/common-misreadings</loc><priority>0.85</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/guide/cosmetics-expiry</loc><priority>0.85</priority><lastmod>2026-12-12</lastmod></url>
@@ -25,6 +26,7 @@
   <url><loc>https://haibancosme.com/articles/cledepeau-rouge-a-levres-brillant</loc><priority>0.8</priority><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://haibancosme.com/articles/coffret-dor-powderless-wet</loc><priority>0.8</priority><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://haibancosme.com/articles/decorte-face-powder-10-11-80</loc><priority>0.8</priority><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://haibancosme.com/articles/dior-forever-cushion-powder</loc><priority>0.8</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://haibancosme.com/articles/ipsa-targeteffect-advanced-g</loc><priority>0.8</priority><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://haibancosme.com/articles/laura-mercier-pure-canvas-primer</loc><priority>0.8</priority><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://haibancosme.com/articles/lunasol-eye-coloration</loc><priority>0.8</priority><lastmod>2026-12-12</lastmod></url>
@@ -73,7 +75,7 @@
   <url><loc>https://haibancosme.com/brand/rimmel</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/brand/shiseido</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://haibancosme.com/brand/suqqu</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://haibancosme.com/category/base</loc><priority>0.7</priority><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://haibancosme.com/category/base</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://haibancosme.com/category/eye</loc><priority>0.7</priority><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://haibancosme.com/category/lip</loc><priority>0.7</priority><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://haibancosme.com/category/skincare</loc><priority>0.7</priority><lastmod>2026-12-12</lastmod></url>

@@ -658,6 +658,13 @@ dl.rows dd{margin:0; font-size:15px; line-height:1.75}
 .minitbl.notices{min-width:640px; font-size:13px}   /* 720pxだと本文幅718pxに、680pxでも1080〜1100pxで最大26pxはみ出した */
 .minitbl.notices th{width:auto; white-space:nowrap}
 .minitbl.notices thead th{color:var(--ink); font-weight:600; font-family:var(--serif); background:var(--bg-2)}
+/* 公式から消えた商品の一覧（読みもの）: スマホでも3列のまま1行ずつ */
+.gonetbl th[scope=row]{width:auto; white-space:normal; color:var(--ink); font-size:14px}
+.gonetbl td,.gonetbl thead th{white-space:nowrap; width:1%}
+.gonetbl thead th:first-child{width:98%}
+.gonetbl thead th:last-child{text-align:right}
+.gonetbl td.num{text-align:right}
+@media(max-width:560px){ .gonetbl th[scope=row]{font-size:13.5px; padding-left:6px} .gonetbl td{font-size:13px} }
 .minitbl.notices tbody th a{font-weight:600; color:var(--accent); text-decoration:underline; text-underline-offset:3px}
 @media(max-width:560px){ .minitbl th{white-space:normal; width:6.5em; padding:10px 8px 10px 0} .minitbl td{padding:10px 0 10px 8px} }
 
